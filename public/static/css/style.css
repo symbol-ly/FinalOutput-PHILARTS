@@ -1440,3 +1440,126 @@ body:has(#upload-panel[open]) {
 .artdetail-artist {
     display: none !important;
 }
+
+
+/* ==================================================
+   ARTWORK EDITING INTERFACE
+================================================== */
+
+#edit-artwork {
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #2d4536;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#edit-artwork:hover {
+    background: #3e5948;
+}
+
+#edit-artwork-form {
+    margin-top: 25px;
+    padding: 22px;
+    background: #eee5d2;
+    border: 1px solid #c7b493;
+    border-radius: 8px;
+}
+
+#edit-artwork-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4e301c;
+}
+
+#edit-artwork-form input,
+#edit-artwork-form textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    box-sizing: border-box;
+    background: #fffdf7;
+    border: 1px solid #bca98a;
+    border-radius: 5px;
+    color: #30382f;
+    font: inherit;
+}
+
+#edit-artwork-form textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.artdetail-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#save-artwork {
+    background: #2d4536;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cancel-edit-artwork {
+    background: transparent;
+    color: #796b55;
+    border: 1px solid #bca98a;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#edit-artwork-message {
+    color: #b33a3a;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#edit-artwork-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==================================================
+   ARTWORK AUTHOR AND REFERENCE
+================================================== */
+
+.artdetail-author {
+    margin: 12px 0 20px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #796b55;
+    overflow-wrap: anywhere;
+}
+
+#artreference-section {
+    margin-top: 25px;
+}
+
+#artreference {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #796b55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+[hidden] {
+    display: none !important;
+}

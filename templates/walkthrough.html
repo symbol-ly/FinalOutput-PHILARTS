@@ -118,10 +118,7 @@
      ARTWORK DETAIL MODAL
 ========================================= -->
 
-<dialog
-    id="artdetail"
-    aria-labelledby="arttitle"
->
+<dialog id="artdetail" aria-labelledby="arttitle">
 
     <!-- MODAL HEADER -->
 
@@ -131,12 +128,7 @@
             PHILARTS / ARTWORK EXHIBITION
         </span>
 
-        <button
-            id="closeart"
-            class="artdetail-close"
-            type="button"
-            aria-label="Close artwork details"
-        >
+        <button id="closeart" class="artdetail-close" type="button" aria-label="Close artwork details">
             &times;
         </button>
 
@@ -153,10 +145,7 @@
 
             <div class="artdetail-frame">
 
-                <img
-                    id="artimage"
-                    alt=""
-                >
+                <img id="artimage" alt="">
 
             </div>
 
@@ -179,6 +168,10 @@
 
             <h2 id="arttitle"></h2>
 
+            <!-- ORIGINAL ARTIST -->
+
+            <p id="artauthor" class="artdetail-author" hidden></p>
+
 
             <!-- Artist Name -->
 
@@ -199,6 +192,68 @@
             <h3>About the Artwork</h3>
 
             <p id="artdesc"></p>
+
+            <!-- ARTWORK REFERENCE -->
+
+            <section id="artreference-section" hidden>
+
+                <div class="artdetail-divider"></div>
+
+                <h3>Citation / Reference</h3>
+
+                <p id="artreference"></p>
+
+            </section>
+            <!-- ARTIST EDIT BUTTON -->
+
+            <button id="edit-artwork" class="button" type="button" hidden>
+                Edit Artwork
+            </button>
+
+            <!-- ARTWORK EDIT FORM -->
+
+            <form id="edit-artwork-form" hidden>
+
+                <label for="edit-art-title">
+                    Artwork Title
+                </label>
+
+                <input id="edit-art-title" type="text" maxlength="150" required>
+
+                <label for="edit-art-author">
+                    Author / Original Artist
+                </label>
+
+                <input id="edit-art-author" type="text" placeholder="Enter the original artist's name">
+
+                <label for="edit-art-description">
+                    Artwork Description
+                </label>
+
+                <textarea id="edit-art-description" rows="8" required></textarea>
+
+                <label for="edit-art-reference">
+                    Citation / Reference
+                </label>
+
+                <textarea id="edit-art-reference" rows="4"
+                    placeholder="Enter the source or image credits..."></textarea>
+
+                <div class="artdetail-edit-actions">
+
+                    <button id="save-artwork" class="button" type="submit">
+                        Save Changes
+                    </button>
+
+                    <button id="cancel-edit-artwork" type="button">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="edit-artwork-message" role="status"></p>
+
+            </form>
 
         </div>
 

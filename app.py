@@ -39,6 +39,7 @@ app = Flask(
 # RETRIEVE ARTISTS AND ARTWORKS FROM SUPABASE
 # ==================================================
 
+
 def get_rooms():
 
     # Retrieve all artists
@@ -54,8 +55,8 @@ def get_rooms():
     artworks = (
         supabase.table("artworks")
         .select(
-            "id, artist_id, frame_number, "
-            "title, description, image_url"
+            "id, artist_id, frame_number, title, "
+            "description, image_url, author_name, reference"
         )
         .order("frame_number")
         .execute()
@@ -78,7 +79,9 @@ def get_rooms():
                     "description": art["description"],
                     "image": art["image_url"],
                     "frameNumber": art["frame_number"],
-                    "artist": artist["name"]
+                    "artist": artist["name"],
+                    "author": art.get("author_name") or "",
+                    "reference": art.get("reference") or ""
                 })
 
         rooms.append({
@@ -88,6 +91,7 @@ def get_rooms():
         })
 
     return rooms
+
 
 
 # ==================================================

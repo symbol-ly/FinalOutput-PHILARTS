@@ -1526,6 +1526,19 @@ function createArtworkPreview(file, frameNumber) {
     );
 
     titleLabel.appendChild(titleInput);
+    // AUTHOR / ORIGINAL ARTIST
+
+    const authorLabel = document.createElement('label');
+
+    authorLabel.textContent = 'Author / Original Artist';
+
+    const authorInput = document.createElement('input');
+
+    authorInput.type = 'text';
+
+    authorInput.placeholder = 'Enter the original artist’s name';
+
+    authorLabel.appendChild(authorInput);
 
 
     // ARTWORK DESCRIPTION
@@ -1545,6 +1558,21 @@ function createArtworkPreview(file, frameNumber) {
     descriptionInput.rows = 4;
 
     descriptionLabel.appendChild(descriptionInput);
+
+    // CITATION / REFERENCE
+
+    const referenceLabel = document.createElement('label');
+
+    referenceLabel.textContent = 'Citation / Reference';
+
+    const referenceInput = document.createElement('textarea');
+
+    referenceInput.placeholder =
+        'Enter the source, website URL, or image credits...';
+
+    referenceInput.rows = 4;
+
+    referenceLabel.appendChild(referenceInput);
 
 
     // FRAME SELECTION
@@ -1594,13 +1622,11 @@ function createArtworkPreview(file, frameNumber) {
     // ADD INFORMATION FIELDS
 
     fields.append(
-
         titleLabel,
-
+        authorLabel,
         descriptionLabel,
-
+        referenceLabel,
         frameLabel
-
     );
 
     card.append(image, fields);
@@ -1609,19 +1635,14 @@ function createArtworkPreview(file, frameNumber) {
 
 
     // STORE SELECTED ARTWORK
-
     pendingArtworks.push({
-
         file,
-
         previewURL,
-
         titleInput,
-
+        authorInput,
         descriptionInput,
-
+        referenceInput,
         frameSelect
-
     });
 
 }
@@ -1778,6 +1799,9 @@ displayArtworksButton.addEventListener(
 
             const title = item.titleInput.value.trim();
 
+            const author = item.authorInput.value.trim();
+            const reference = item.referenceInput.value.trim();
+
             const description =
                 item.descriptionInput.value.trim();
 
@@ -1820,15 +1844,12 @@ displayArtworksButton.addEventListener(
             selectedFrames.add(frameNumber);
 
             artworksToUpload.push({
-
                 file: item.file,
-
                 title,
-
+                author,
                 description,
-
+                reference,
                 frameNumber
-
             });
 
         }
@@ -1951,17 +1972,13 @@ displayArtworksButton.addEventListener(
                         .from('artworks')
 
                         .insert({
-
                             artist_id: Number(room.id),
-
                             frame_number: art.frameNumber,
-
                             title: art.title,
-
+                            author_name: art.author,
                             description: art.description,
-
+                            reference: art.reference,
                             image_url: imageURL
-
                         });
 
 
@@ -2036,7 +2053,7 @@ displayArtworksButton.addEventListener(
                     .from('artworks')
 
                     .select(
-                        'id, artist_id, frame_number, title, description, image_url'
+                        'id, artist_id, frame_number, title, description, image_url, author_name, reference'
                     )
 
                     .eq('artist_id', Number(room.id));
@@ -2055,7 +2072,9 @@ displayArtworksButton.addEventListener(
 
                     frameNumber: art.frame_number,
 
-                    artist: room.name
+                    artist: room.name,
+                    author: art.author_name || "",
+                    reference: art.reference || "",
 
                 }));
 
@@ -2170,6 +2189,294 @@ function getClickedObject(e) {
 
 
 // ==================================================
+// ARTWORK EDITING SYSTEM
+// ==================================================
+
+let selectedArtwork = null;
+let selectedArtworkRoom = null;
+let savingArtwork = false;
+
+const editArtworkButton =
+    document.querySelector('#edit-artwork');
+
+const editArtworkForm =
+    document.querySelector('#edit-artwork-form');
+
+const editTitleInput =
+    document.querySelector('#edit-art-title');
+
+const editAuthorInput =
+    document.querySelector('#edit-art-author');
+
+const editDescriptionInput =
+    document.querySelector('#edit-art-description');
+
+const editReferenceInput =
+    document.querySelector('#edit-art-reference');
+
+const saveArtworkButton =
+    document.querySelector('#save-artwork');
+
+const cancelEditButton =
+    document.querySelector('#cancel-edit-artwork');
+
+const editArtworkMessage =
+    document.querySelector('#edit-artwork-message');
+
+
+// ==================================================
+// CHECK EDITING PERMISSION
+// ==================================================
+
+function canEditArtwork() {
+
+    return Boolean(
+        selectedArtwork?.id != null &&
+        selectedArtworkRoom &&
+        ownsRoom(selectedArtworkRoom.id)
+    );
+
+}
+
+
+// ==================================================
+// RESET EDIT FORM
+// ==================================================
+
+function resetArtworkEditor() {
+
+    editArtworkForm.hidden = true;
+
+    editArtworkButton.hidden = !canEditArtwork();
+
+    editArtworkMessage.textContent = '';
+
+}
+
+
+// ==================================================
+// OPEN ARTWORK EDIT FORM
+// ==================================================
+
+editArtworkButton.addEventListener('click', () => {
+
+    if (!canEditArtwork() || savingArtwork) {
+
+        return;
+
+    }
+
+    editTitleInput.value =
+        selectedArtwork.title || '';
+
+    editAuthorInput.value =
+        selectedArtwork.author || '';
+
+    editDescriptionInput.value =
+        selectedArtwork.description || '';
+
+    editReferenceInput.value =
+        selectedArtwork.reference || '';
+
+    editArtworkButton.hidden = true;
+
+    editArtworkForm.hidden = false;
+
+    editArtworkMessage.textContent = '';
+
+    editTitleInput.focus();
+
+});
+
+
+// ==================================================
+// CANCEL EDITING
+// ==================================================
+
+cancelEditButton.addEventListener('click', () => {
+
+    if (savingArtwork) return;
+
+    resetArtworkEditor();
+
+});
+
+
+// ==================================================
+// SAVE ARTWORK CHANGES TO SUPABASE
+// ==================================================
+
+editArtworkForm.addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (savingArtwork || !canEditArtwork()) {
+
+            return;
+
+        }
+
+        const title =
+            editTitleInput.value.trim();
+
+        const author = editAuthorInput.value.trim();
+
+        const description =
+            editDescriptionInput.value.trim();
+
+        if (!title || !description) {
+
+            editArtworkMessage.textContent =
+                'Please provide a title and description.';
+
+            return;
+
+        }
+
+        const reference = editReferenceInput.value.trim();
+
+        const artworkId = selectedArtwork.id;
+
+        const roomId = selectedArtworkRoom.id;
+
+        savingArtwork = true;
+
+        saveArtworkButton.disabled = true;
+
+        cancelEditButton.disabled = true;
+
+        editTitleInput.disabled = true;
+
+        editDescriptionInput.disabled = true;
+
+        document.querySelector('#closeart')
+            .disabled = true;
+
+        saveArtworkButton.textContent =
+            'Saving Changes...';
+
+        editArtworkMessage.textContent = '';
+
+
+        try {
+
+            // Verify the current artist session.
+
+            await checkArtistSession();
+
+            if (!currentUser || !ownsRoom(roomId)) {
+
+                throw new Error(
+                    'You do not have permission to edit this artwork.'
+                );
+
+            }
+
+
+            // Update the selected artwork.
+
+            const { data, error } = await supabase
+
+                .from('artworks')
+
+                .update({
+                    title: title,
+                    author_name: author,
+                    description: description,
+                    reference: reference
+                })
+                .eq('id', artworkId)
+                .eq('artist_id', Number(roomId))
+                .select('id, title, author_name, description, reference')
+                .single();
+
+
+            if (error) {
+
+                throw error;
+
+            }
+
+
+            // Update the artwork information.
+
+            selectedArtwork.title = data.title;
+
+            selectedArtwork.author = data.author_name;
+
+            selectedArtwork.description =
+                data.description;
+
+            selectedArtwork.reference = data.reference;
+
+            document.querySelector('#arttitle')
+                .textContent = data.title;
+
+            document.querySelector('#artdesc')
+                .textContent = data.description;
+
+
+            // Reload to update the 3D artwork plaque.
+
+            window.location.reload();
+
+
+        } catch (error) {
+
+            console.error(
+                'Artwork editing failed:',
+                error
+            );
+
+            editArtworkMessage.textContent =
+                error.message ||
+                'Unable to save artwork changes.';
+
+
+        } finally {
+
+            savingArtwork = false;
+
+            saveArtworkButton.disabled = false;
+
+            cancelEditButton.disabled = false;
+
+            editTitleInput.disabled = false;
+
+            editAuthorInput.disabled = false;
+
+            editDescriptionInput.disabled = false;
+
+            editReferenceInput.disabled = false;
+
+            document.querySelector('#closeart')
+                .disabled = false;
+
+            saveArtworkButton.textContent =
+                'Save Changes';
+
+        }
+
+    }
+);
+
+
+// Prevent closing while changes are being saved.
+
+document.querySelector('#artdetail')
+    .addEventListener('cancel', event => {
+
+        if (savingArtwork) {
+
+            event.preventDefault();
+
+        }
+
+    });
+
+// ==================================================
 // ARTWORK INTERACTION
 // ==================================================
 
@@ -2226,6 +2533,32 @@ function activate(e) {
     if (data.art) {
 
         const art = data.art;
+
+        // DISPLAY ORIGINAL ARTIST
+
+        const authorElement =
+            document.querySelector('#artauthor');
+
+        authorElement.textContent =
+            art.author ? `By ${art.author}` : '';
+
+        authorElement.hidden = !art.author;
+
+
+        // DISPLAY CITATION / REFERENCE
+
+        const referenceSection =
+            document.querySelector('#artreference-section');
+
+        document.querySelector('#artreference')
+            .textContent = art.reference || '';
+
+        referenceSection.hidden = !art.reference;
+        selectedArtwork = art;
+
+        selectedArtworkRoom = rooms[current];
+
+        resetArtworkEditor();
 
 
         document.querySelector('#arttitle')
