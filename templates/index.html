@@ -1,13 +1,83 @@
-{% extends 'base.html' %}{% block content %}<section class="hero">
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- =========================================
+     HERO SECTION
+========================================= -->
+
+<section class="hero">
+
     <div class="hero-copy">
-        <p class="eyebrow">THE FILIPINO CREATIVE EXPERIENCE</p>
+
+        <p class="eyebrow">
+            THE FILIPINO CREATIVE EXPERIENCE
+        </p>
+
         <h1>Art lives<br>here.</h1>
-        <p>Discover creativity, culture, and stories through our virtual exhibition of Filipino arts.</p><a
-            class="button" href="{{ url_for('museum') }}">Enter the museum →</a>
+
+        <p>
+            Discover creativity, culture, and stories
+            through our virtual exhibition of Filipino arts.
+        </p>
+
+        <a class="button" href="{{ url_for('museum') }}">
+            Enter the museum →
+        </a>
+
     </div>
+
     <div class="entrance" aria-hidden="true">
-        <div class="door"><span>P H I L A R T  S</span>
+
+        <div class="door">
+
+            <span>P H I L A R T S</span>
+
             <div class="opening"></div>
+
         </div>
+
     </div>
-</section>{% endblock %}
+
+</section>
+
+
+<!-- =========================================
+     EXHIBITION RATIONALE
+========================================= -->
+
+<section class="exhibition-rationale">
+
+    <span class="rationale-label">
+        THE PURPOSE BEHIND LIKHA
+    </span>
+
+    <h2>About the Exhibition</h2>
+
+    <div class="rationale-divider"></div>
+
+    <p>
+        LIKHA is a virtual art exhibition created as part
+        of our Philippine Arts course. It provides a digital
+        space for exploring Filipino art, culture, heritage,
+        and identity through various artworks and perspectives.
+    </p>
+
+    <p>
+        Through this interactive museum, we aim to make art
+        more accessible and encourage visitors to appreciate
+        the stories, meanings, and cultural significance
+        behind each artwork. Every exhibition room reflects
+        the unique perspectives, reflections, and appreciation
+        of its curator.
+    </p>
+
+    <p class="rationale-closing">
+        Beyond displaying art, LIKHA celebrates Filipino
+        creativity and its continuing relevance in our society.
+    </p>
+
+</section>
+
+{% endblock %}

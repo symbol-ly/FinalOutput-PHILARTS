@@ -1603,3 +1603,80 @@ body:has(#upload-panel[open]) {
     line-height: 1.6;
     margin-bottom: 24px;
 }
+
+
+/* =========================================
+   EXHIBITION RATIONALE
+========================================= */
+
+.exhibition-rationale {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 55px 40px;
+    text-align: center;
+    background: #f7f2e6;
+    border: 1px solid #d8cbb2;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.rationale-label {
+    display: block;
+    color: #9b8054;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.exhibition-rationale h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: normal;
+    color: #25382e;
+    margin: 0;
+}
+
+.rationale-divider {
+    width: 70px;
+    height: 2px;
+    background: #b49a70;
+    margin: 25px auto;
+}
+
+.exhibition-rationale p {
+    max-width: 780px;
+    margin: 20px auto;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #514b40;
+}
+
+.exhibition-rationale .rationale-closing {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #25382e;
+    font-size: 19px;
+    margin-top: 30px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .exhibition-rationale {
+        margin: 30px 15px;
+        padding: 35px 22px;
+    }
+
+    .exhibition-rationale p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .exhibition-rationale .rationale-closing {
+        font-size: 17px;
+    }
+
+}
