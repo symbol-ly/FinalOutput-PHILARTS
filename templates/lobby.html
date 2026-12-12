@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block content %}
 <section class="room-heading">
-    <p class="eyebrow">ONE EXHIBITION · {{ rooms|length }} ARTISTS</p>
-    <h1>Meet the artists</h1>
+    <p class="eyebrow">ONE EXHIBITION · {{ rooms|length }} STUDENTS</p>
+    <h1>Meet the Students</h1>
     <p>Choose a door to explore an individual collection.</p>
 </section>
 <section class="lobby" aria-label="Artist rooms">{% for key, name in rooms.items() %}<a class="room-door"
