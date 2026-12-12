@@ -2188,6 +2188,7 @@ function getClickedObject(e) {
 }
 
 
+
 // ==================================================
 // ARTWORK EDITING SYSTEM
 // ==================================================
@@ -2195,6 +2196,7 @@ function getClickedObject(e) {
 let selectedArtwork = null;
 let selectedArtworkRoom = null;
 let savingArtwork = false;
+let editPreviewURL = null;
 
 const editArtworkButton =
     document.querySelector('#edit-artwork');
@@ -2213,6 +2215,12 @@ const editDescriptionInput =
 
 const editReferenceInput =
     document.querySelector('#edit-art-reference');
+
+const editImageInput =
+    document.querySelector('#edit-art-image');
+
+const editImagePreview =
+    document.querySelector('#edit-image-preview');
 
 const saveArtworkButton =
     document.querySelector('#save-artwork');
@@ -2240,16 +2248,62 @@ function canEditArtwork() {
 
 
 // ==================================================
+// EDIT STATUS MESSAGE
+// ==================================================
+
+function showEditMessage(message, isError = false) {
+
+    editArtworkMessage.textContent = message;
+
+    editArtworkMessage.style.color = isError
+        ? '#b33a3a'
+        : '#28734d';
+
+}
+
+
+// ==================================================
+// CLEAR TEMPORARY IMAGE PREVIEW
+// ==================================================
+
+function clearEditImagePreview() {
+
+    if (editPreviewURL) {
+
+        URL.revokeObjectURL(editPreviewURL);
+
+        editPreviewURL = null;
+
+    }
+
+    editImageInput.value = '';
+
+    if (selectedArtwork?.image) {
+
+        editImagePreview.src = selectedArtwork.image;
+
+    } else {
+
+        editImagePreview.removeAttribute('src');
+
+    }
+
+}
+
+
+// ==================================================
 // RESET EDIT FORM
 // ==================================================
 
 function resetArtworkEditor() {
 
+    clearEditImagePreview();
+
     editArtworkForm.hidden = true;
 
     editArtworkButton.hidden = !canEditArtwork();
 
-    editArtworkMessage.textContent = '';
+    showEditMessage('');
 
 }
 
@@ -2260,11 +2314,7 @@ function resetArtworkEditor() {
 
 editArtworkButton.addEventListener('click', () => {
 
-    if (!canEditArtwork() || savingArtwork) {
-
-        return;
-
-    }
+    if (!canEditArtwork() || savingArtwork) return;
 
     editTitleInput.value =
         selectedArtwork.title || '';
@@ -2278,13 +2328,87 @@ editArtworkButton.addEventListener('click', () => {
     editReferenceInput.value =
         selectedArtwork.reference || '';
 
+    clearEditImagePreview();
+
     editArtworkButton.hidden = true;
 
     editArtworkForm.hidden = false;
 
-    editArtworkMessage.textContent = '';
+    showEditMessage('');
 
     editTitleInput.focus();
+
+});
+
+
+// ==================================================
+// VALIDATE REPLACEMENT IMAGE
+// ==================================================
+
+function validateReplacementImage(file) {
+
+    if (!ALLOWED_TYPES[file.type]) {
+
+        throw new Error(
+            'Only JPG, PNG, and WEBP images are allowed.'
+        );
+
+    }
+
+    if (file.size === 0 || file.size > MAX_FILE_SIZE) {
+
+        throw new Error(
+            'The image must be between 1 byte and 5 MB.'
+        );
+
+    }
+
+}
+
+
+// ==================================================
+// PREVIEW REPLACEMENT IMAGE
+// ==================================================
+
+editImageInput.addEventListener('change', () => {
+
+    if (savingArtwork || !canEditArtwork()) return;
+
+    const file = editImageInput.files[0];
+
+    if (editPreviewURL) {
+
+        URL.revokeObjectURL(editPreviewURL);
+
+        editPreviewURL = null;
+
+    }
+
+    editImagePreview.src = selectedArtwork.image;
+
+    showEditMessage('');
+
+    if (!file) return;
+
+    try {
+
+        validateReplacementImage(file);
+
+        editPreviewURL = URL.createObjectURL(file);
+
+        editImagePreview.src = editPreviewURL;
+
+        showEditMessage(
+            'New image selected. Click Save Changes to apply.'
+        );
+
+    } catch (error) {
+
+        editImageInput.value = '';
+
+        showEditMessage(error.message, true);
+
+    }
 
 });
 
@@ -2306,175 +2430,352 @@ cancelEditButton.addEventListener('click', () => {
 // SAVE ARTWORK CHANGES TO SUPABASE
 // ==================================================
 
-editArtworkForm.addEventListener(
-    'submit',
-    async event => {
+editArtworkForm.addEventListener('submit', async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        if (savingArtwork || !canEditArtwork()) {
+    if (savingArtwork || !canEditArtwork()) return;
 
-            return;
 
-        }
+    // GET UPDATED ARTWORK INFORMATION
 
-        const title =
-            editTitleInput.value.trim();
+    const title = editTitleInput.value.trim();
 
-        const author = editAuthorInput.value.trim();
+    const author = editAuthorInput.value.trim();
 
-        const description =
-            editDescriptionInput.value.trim();
+    const description =
+        editDescriptionInput.value.trim();
 
-        if (!title || !description) {
+    const reference =
+        editReferenceInput.value.trim();
 
-            editArtworkMessage.textContent =
-                'Please provide a title and description.';
+    const replacementFile =
+        editImageInput.files[0];
 
-            return;
 
-        }
+    // VALIDATE REQUIRED INFORMATION
 
-        const reference = editReferenceInput.value.trim();
+    if (!title || !description) {
 
-        const artworkId = selectedArtwork.id;
+        showEditMessage(
+            'Please provide a title and description.',
+            true
+        );
 
-        const roomId = selectedArtworkRoom.id;
+        return;
 
-        savingArtwork = true;
+    }
 
-        saveArtworkButton.disabled = true;
-
-        cancelEditButton.disabled = true;
-
-        editTitleInput.disabled = true;
-
-        editDescriptionInput.disabled = true;
-
-        document.querySelector('#closeart')
-            .disabled = true;
-
-        saveArtworkButton.textContent =
-            'Saving Changes...';
-
-        editArtworkMessage.textContent = '';
-
+    if (replacementFile) {
 
         try {
 
-            // Verify the current artist session.
-
-            await checkArtistSession();
-
-            if (!currentUser || !ownsRoom(roomId)) {
-
-                throw new Error(
-                    'You do not have permission to edit this artwork.'
-                );
-
-            }
-
-
-            // Update the selected artwork.
-
-            const { data, error } = await supabase
-
-                .from('artworks')
-
-                .update({
-                    title: title,
-                    author_name: author,
-                    description: description,
-                    reference: reference
-                })
-                .eq('id', artworkId)
-                .eq('artist_id', Number(roomId))
-                .select('id, title, author_name, description, reference')
-                .single();
-
-
-            if (error) {
-
-                throw error;
-
-            }
-
-
-            // Update the artwork information.
-
-            selectedArtwork.title = data.title;
-
-            selectedArtwork.author = data.author_name;
-
-            selectedArtwork.description =
-                data.description;
-
-            selectedArtwork.reference = data.reference;
-
-            document.querySelector('#arttitle')
-                .textContent = data.title;
-
-            document.querySelector('#artdesc')
-                .textContent = data.description;
-
-
-            // Reload to update the 3D artwork plaque.
-
-            window.location.reload();
-
+            validateReplacementImage(replacementFile);
 
         } catch (error) {
 
-            console.error(
-                'Artwork editing failed:',
-                error
-            );
+            showEditMessage(error.message, true);
 
-            editArtworkMessage.textContent =
-                error.message ||
-                'Unable to save artwork changes.';
-
-
-        } finally {
-
-            savingArtwork = false;
-
-            saveArtworkButton.disabled = false;
-
-            cancelEditButton.disabled = false;
-
-            editTitleInput.disabled = false;
-
-            editAuthorInput.disabled = false;
-
-            editDescriptionInput.disabled = false;
-
-            editReferenceInput.disabled = false;
-
-            document.querySelector('#closeart')
-                .disabled = false;
-
-            saveArtworkButton.textContent =
-                'Save Changes';
+            return;
 
         }
 
     }
-);
 
 
-// Prevent closing while changes are being saved.
+    // STORE CURRENT ARTWORK INFORMATION
 
-document.querySelector('#artdetail')
-    .addEventListener('cancel', event => {
+    const artworkId = selectedArtwork.id;
 
-        if (savingArtwork) {
+    const roomId = selectedArtworkRoom.id;
 
-            event.preventDefault();
+    let newImageURL = selectedArtwork.image;
+
+    let newFilePath = null;
+
+    let databaseUpdateStarted = false;
+
+    let databaseUpdated = false;
+
+
+    // DISABLE CONTROLS DURING SAVE
+
+    savingArtwork = true;
+
+    const controls = [
+        saveArtworkButton,
+        cancelEditButton,
+        editTitleInput,
+        editAuthorInput,
+        editDescriptionInput,
+        editReferenceInput,
+        editImageInput,
+        document.querySelector('#closeart')
+    ];
+
+    controls.forEach(control => {
+
+        control.disabled = true;
+
+    });
+
+    saveArtworkButton.textContent =
+        'Saving Changes...';
+
+    showEditMessage('');
+
+
+    try {
+
+        // ==========================================
+        // VERIFY AUTHENTICATION AND ROOM OWNERSHIP
+        // ==========================================
+
+        await checkArtistSession();
+
+        if (!currentUser || !ownsRoom(roomId)) {
+
+            throw new Error(
+                'You do not have permission to edit this artwork.'
+            );
 
         }
 
-    });
+
+        // ==========================================
+        // UPLOAD REPLACEMENT IMAGE IF SELECTED
+        // ==========================================
+
+        if (replacementFile) {
+
+            showEditMessage(
+                'Uploading replacement image...'
+            );
+
+            const extension =
+                ALLOWED_TYPES[replacementFile.type];
+
+            const filePath =
+                `${roomId}/${crypto.randomUUID()}.${extension}`;
+
+
+            // UPLOAD TO SUPABASE STORAGE
+
+            const { error: storageError } =
+                await supabase.storage
+
+                    .from('artworks')
+
+                    .upload(filePath, replacementFile, {
+
+                        contentType: replacementFile.type,
+
+                        cacheControl: '3600',
+
+                        upsert: false
+
+                    });
+
+            if (storageError) {
+
+                throw storageError;
+
+            }
+
+            newFilePath = filePath;
+
+
+            // GET NEW PUBLIC IMAGE URL
+
+            const { data: publicData } =
+                supabase.storage
+
+                    .from('artworks')
+
+                    .getPublicUrl(filePath);
+
+            newImageURL = publicData.publicUrl;
+
+        }
+
+
+        // ==========================================
+        // UPDATE EXISTING ARTWORK IN DATABASE
+        // ==========================================
+
+        showEditMessage(
+            'Saving artwork information...'
+        );
+
+        const updates = {
+
+            title: title,
+
+            author_name: author,
+
+            description: description,
+
+            reference: reference
+
+        };
+
+        // Only change the image URL when replacing it.
+
+        if (replacementFile) {
+
+            updates.image_url = newImageURL;
+
+        }
+
+        databaseUpdateStarted = true;
+
+        const { data, error: databaseError } =
+            await supabase
+
+                .from('artworks')
+
+                .update(updates)
+
+                .eq('id', artworkId)
+
+                .eq('artist_id', Number(roomId))
+
+                .select(
+                    'id, title, author_name, description, reference, image_url'
+                )
+
+                .single();
+
+        if (databaseError) {
+
+            throw databaseError;
+
+        }
+
+        databaseUpdated = true;
+
+
+        // ==========================================
+        // UPDATE LOCAL ARTWORK INFORMATION
+        // ==========================================
+
+        selectedArtwork.title = data.title;
+
+        selectedArtwork.author =
+            data.author_name || '';
+
+        selectedArtwork.description =
+            data.description;
+
+        selectedArtwork.reference =
+            data.reference || '';
+
+        selectedArtwork.image = data.image_url;
+
+
+        // ==========================================
+        // SUCCESSFULLY SAVED
+        // ==========================================
+
+        showEditMessage(
+            'Artwork successfully updated!'
+        );
+
+        window.location.reload();
+
+
+    } catch (error) {
+
+        console.error(
+            'Artwork editing failed:',
+            error
+        );
+
+
+        // REMOVE NEW IMAGE IF IT WAS UPLOADED
+        // BUT THE DATABASE UPDATE NEVER STARTED
+
+        if (
+            newFilePath &&
+            !databaseUpdated &&
+            !databaseUpdateStarted
+        ) {
+
+            const { error: cleanupError } =
+                await supabase.storage
+
+                    .from('artworks')
+
+                    .remove([newFilePath]);
+
+            if (cleanupError) {
+
+                console.error(
+                    'Storage cleanup failed:',
+                    cleanupError
+                );
+
+            }
+
+        }
+
+        showEditMessage(
+
+            error.message ||
+            'Unable to save artwork changes.',
+
+            true
+
+        );
+
+
+    } finally {
+
+        savingArtwork = false;
+
+        controls.forEach(control => {
+
+            control.disabled = false;
+
+        });
+
+        saveArtworkButton.textContent =
+            'Save Changes';
+
+    }
+
+});
+
+
+// ==================================================
+// PREVENT CLOSING WHILE SAVING
+// ==================================================
+
+dialog.addEventListener('cancel', event => {
+
+    if (savingArtwork) {
+
+        event.preventDefault();
+
+    }
+
+});
+
+
+// ==================================================
+// RESET EDITOR WHEN ARTWORK DETAILS CLOSE
+// ==================================================
+
+dialog.addEventListener('close', () => {
+
+    if (!savingArtwork) {
+
+        resetArtworkEditor();
+
+    }
+
+});
+
 
 // ==================================================
 // ARTWORK INTERACTION

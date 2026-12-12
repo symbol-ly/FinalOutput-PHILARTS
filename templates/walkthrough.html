@@ -212,7 +212,31 @@
 
             <!-- ARTWORK EDIT FORM -->
 
+
+            <!-- ARTWORK EDIT FORM -->
+
             <form id="edit-artwork-form" hidden>
+
+                <!-- CURRENT ARTWORK IMAGE -->
+
+                <label>Current Artwork</label>
+
+                <img id="edit-image-preview" class="edit-image-preview" alt="Artwork preview">
+
+                <!-- REPLACE ARTWORK IMAGE -->
+
+                <label for="edit-art-image">
+                    Replace Artwork Image
+                </label>
+
+                <input id="edit-art-image" type="file" accept="image/jpeg,image/png,image/webp">
+
+                <p class="supported-formats">
+                    JPG, PNG, WEBP · Maximum 5 MB per image.
+                    Leave empty to keep the current artwork.
+                </p>
+
+                <!-- ARTWORK TITLE -->
 
                 <label for="edit-art-title">
                     Artwork Title
@@ -220,11 +244,15 @@
 
                 <input id="edit-art-title" type="text" maxlength="150" required>
 
+                <!-- ORIGINAL ARTIST -->
+
                 <label for="edit-art-author">
                     Author / Original Artist
                 </label>
 
                 <input id="edit-art-author" type="text" placeholder="Enter the original artist's name">
+
+                <!-- ARTWORK DESCRIPTION -->
 
                 <label for="edit-art-description">
                     Artwork Description
@@ -232,12 +260,16 @@
 
                 <textarea id="edit-art-description" rows="8" required></textarea>
 
+                <!-- CITATION / REFERENCE -->
+
                 <label for="edit-art-reference">
                     Citation / Reference
                 </label>
 
                 <textarea id="edit-art-reference" rows="4"
                     placeholder="Enter the source or image credits..."></textarea>
+
+                <!-- EDIT ACTION BUTTONS -->
 
                 <div class="artdetail-edit-actions">
 
@@ -251,9 +283,10 @@
 
                 </div>
 
-                <p id="edit-artwork-message" role="status"></p>
+                <p id="edit-artwork-message" role="status" aria-live="polite"></p>
 
             </form>
+
 
         </div>
 
