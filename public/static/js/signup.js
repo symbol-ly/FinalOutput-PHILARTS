@@ -1,6 +1,4 @@
-
 import { supabase } from './session.js';
-
 
 
 // ==================================================
@@ -41,7 +39,9 @@ signupForm.addEventListener('submit', async (event) => {
     signupMessage.style.color = '#b33a3a';
 
 
+    // ==================================================
     // VALIDATE INPUTS
+    // ==================================================
 
     if (!fullName || fullName.length > 100) {
 
@@ -49,7 +49,6 @@ signupForm.addEventListener('submit', async (event) => {
             'Please enter a valid artist name.';
 
         return;
-
     }
 
     if (password.length < 8) {
@@ -58,7 +57,6 @@ signupForm.addEventListener('submit', async (event) => {
             'Password must contain at least 8 characters.';
 
         return;
-
     }
 
     if (password !== confirmPassword) {
@@ -67,7 +65,6 @@ signupForm.addEventListener('submit', async (event) => {
             'Passwords do not match.';
 
         return;
-
     }
 
 
@@ -80,7 +77,9 @@ signupForm.addEventListener('submit', async (event) => {
 
     try {
 
+        // ==================================================
         // CREATE SUPABASE AUTH ACCOUNT
+        // ==================================================
 
         const { data, error } =
             await supabase.auth.signUp({
@@ -104,22 +103,67 @@ signupForm.addEventListener('submit', async (event) => {
         if (error) {
 
             throw error;
+        }
+
+
+        // ==================================================
+        // CHECK AUTHENTICATED SESSION
+        // ==================================================
+
+        if (!data.user || !data.session) {
+
+            throw new Error(
+                'No authenticated session was created. ' +
+                'If you already have an account, please sign in.'
+            );
 
         }
 
 
-        // EMAIL VERIFICATION REQUIRED
+        // ==================================================
+        // SUBMIT ARTIST APPLICATION
+        // ==================================================
 
-        if (data.session) {
+        const { error: applicationError } =
+            await supabase
+                .from('artist_applications')
+                .insert({
+
+                    user_id: data.user.id,
+
+                    full_name: fullName
+
+                });
+
+        if (applicationError) {
+
             await supabase.auth.signOut();
+
+            throw new Error(
+                'Account created, but application submission failed: ' +
+                applicationError.message
+            );
+
         }
+
+
+        // ==================================================
+        // SIGN OUT WHILE WAITING FOR APPROVAL
+        // ==================================================
+
+        await supabase.auth.signOut();
+
+
+        // ==================================================
+        // SUCCESS MESSAGE
+        // ==================================================
 
         signupMessage.style.color = '#28734d';
 
         signupMessage.textContent =
-            'Check your email for a verification link. ' +
-            'After verifying, sign in to submit your ' +
-            'artist application.';
+            'Account created successfully! ' +
+            'Your artist application has been submitted. ' +
+            'Please wait for administrator approval.';
 
 
         signupForm.reset();
@@ -127,9 +171,12 @@ signupForm.addEventListener('submit', async (event) => {
 
     } catch (error) {
 
+        console.error('Registration error:', error);
+
         signupMessage.style.color = '#b33a3a';
 
         signupMessage.textContent = error.message;
+
 
     } finally {
 
