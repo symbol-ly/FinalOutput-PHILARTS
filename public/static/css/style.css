@@ -1435,3 +1435,8 @@ body:has(#upload-panel[open]) {
     }
 
 }
+
+/* Hide artist name in artwork detail modal */
+.artdetail-artist {
+    display: none !important;
+}
