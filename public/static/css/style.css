@@ -1139,3 +1139,299 @@ body:has(#upload-panel[open]) {
     }
 
 }
+
+
+/* ==================================================
+   ARTWORK DETAIL MODAL
+================================================== */
+
+#artdetail {
+    width: min(1100px, 92vw);
+    max-width: 92vw;
+    max-height: 90vh;
+    padding: 0;
+    margin: auto;
+    border: 1px solid #b49a70;
+    border-radius: 14px;
+    background: #f8f3e7;
+    color: #30382f;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+}
+
+
+/* DARK BACKGROUND */
+
+#artdetail::backdrop {
+    background: rgba(20, 25, 20, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+
+/* ==================================================
+   MODAL HEADER
+================================================== */
+
+.artdetail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 30px;
+    border-bottom: 1px solid #d5c5a8;
+}
+
+.artdetail-brand {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #8c7654;
+}
+
+
+/* CLOSE BUTTON */
+
+.artdetail-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #c5b69b;
+    border-radius: 50%;
+    background: transparent;
+    color: #4e301c;
+    font-size: 27px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.artdetail-close:hover {
+    background: #30382f;
+    border-color: #30382f;
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   TWO-COLUMN ARTWORK LAYOUT
+================================================== */
+
+.artdetail-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 35px;
+    padding: 35px;
+}
+
+
+/* ==================================================
+   ARTWORK IMAGE SECTION
+================================================== */
+
+.artdetail-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 350px;
+    padding: 25px;
+    background: #e8deca;
+    border: 1px solid #d5c5a8;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+
+/* WOODEN ARTWORK FRAME */
+
+.artdetail-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px;
+    border: 5px solid #795132;
+    background: #4e301c;
+    box-sizing: border-box;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ARTWORK IMAGE */
+
+#artimage {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 58vh;
+    max-width: 100%;
+    object-fit: contain;
+    background: #f8f3e7;
+}
+
+.artdetail-image-caption {
+    color: #8c7654;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* ==================================================
+   ARTWORK INFORMATION
+================================================== */
+
+.artdetail-information {
+    min-width: 0;
+    padding: 12px 0;
+    text-align: left;
+}
+
+.artdetail-category {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #94794e;
+}
+
+
+/* ARTWORK TITLE */
+
+#arttitle {
+    margin: 0 0 15px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #30382f;
+    overflow-wrap: anywhere;
+}
+
+
+/* ARTIST NAME */
+
+.artdetail-artist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #796b55;
+}
+
+#artartist {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+
+/* DECORATIVE DIVIDER */
+
+.artdetail-divider {
+    width: 60px;
+    height: 2px;
+    margin: 25px 0;
+    background: #ad9166;
+}
+
+
+/* DESCRIPTION HEADING */
+
+.artdetail-information h3 {
+    margin: 0 0 15px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #30382f;
+}
+
+
+/* ARTWORK DESCRIPTION */
+
+#artdesc {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #514b40;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   MODAL FOOTER
+================================================== */
+
+.artdetail-footer {
+    padding: 18px 25px;
+    border-top: 1px solid #d5c5a8;
+    text-align: center;
+    color: #8c7654;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==================================================
+   MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 768px) {
+
+    #artdetail {
+        width: 94vw;
+        max-width: 94vw;
+        max-height: 92vh;
+    }
+
+    .artdetail-header {
+        padding: 15px 20px;
+    }
+
+    .artdetail-brand {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .artdetail-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .artdetail-visual {
+        min-height: 0;
+        padding: 18px;
+    }
+
+    #artimage {
+        max-height: 45vh;
+    }
+
+    .artdetail-information {
+        padding: 5px;
+    }
+
+    #arttitle {
+        font-size: 30px;
+    }
+
+    #artdesc {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .artdetail-footer {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}
