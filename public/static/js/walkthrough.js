@@ -24,7 +24,7 @@ const host = document.querySelector('#world');
 // ARTWORK LIMITS
 // ==================================================
 
-const FRONT_LIMIT = 4;
+const FRONT_LIMIT = 2;
 const LEFT_LIMIT = 2;
 const RIGHT_LIMIT = 2;
 
@@ -1683,7 +1683,7 @@ artworkFiles.addEventListener('change', () => {
     if (availableFrames.length === 0) {
 
         showUploadMessage(
-            'All eight artwork frames are occupied.',
+            'All six artwork frames are occupied.',
             true
         );
 
