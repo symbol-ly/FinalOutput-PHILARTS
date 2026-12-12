@@ -1544,8 +1544,6 @@ function createArtworkPreview(file, frameNumber) {
 
     descriptionInput.rows = 4;
 
-    descriptionInput.maxLength = 3000;
-
     descriptionLabel.appendChild(descriptionInput);
 
 
