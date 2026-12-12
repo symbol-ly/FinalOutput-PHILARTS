@@ -1,0 +1,125 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="artist-login-section">
+
+    <div class="artist-login-card">
+
+        <span class="login-eyebrow">
+            LIKHA · ARTIST REGISTRATION
+        </span>
+
+        <h1>Become an Artist</h1>
+
+        <p>
+            Create your account and share your creativity
+            through your own exhibition room.
+        </p>
+
+        <form id="signup-form">
+
+            <label for="full-name">
+                Artist Display Name
+            </label>
+
+            <input
+                type="text"
+                id="full-name"
+                placeholder="Enter your display name"
+                maxlength="100"
+                required
+            >
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <label for="confirm-password">
+                Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="confirm-password"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+            >
+
+            <div class="approval-notice">
+                Your account requires administrator
+                approval before you can manage an
+                exhibition room.
+            </div>
+
+            <button
+                type="submit"
+                id="signup-button"
+                class="artist-login-btn"
+            >
+                Create Account
+            </button>
+
+            <p id="signup-message" role="status"
+               aria-live="polite"></p>
+
+        </form>
+
+        <p class="return-museum">
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Sign In
+            </a>
+        </p>
+
+        <a
+            href="{{ url_for('museum') }}"
+            class="return-museum"
+        >
+            Return to Museum
+        </a>
+
+    </div>
+
+</section>
+
+<script
+    id="supabase-config"
+    type="application/json"
+>
+    {{ {
+        "url": supabase_url,
+        "key": supabase_key
+    } | tojson }}
+</script>
+
+<script
+    type="module"
+    src="{{ url_for('static', filename='js/signup.js') }}"
+></script>
+
+{% endblock %}

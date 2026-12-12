@@ -12,17 +12,34 @@
     <header><a class="brand" href="{{ url_for('index') }}">LIKHA <small> / VIRTUAL MUSEUM</small></a>
         <nav>
             <a href="{{ url_for('index') }}">Home</a>
-            <a href="/museum">
-                {% if request.endpoint == 'walkthrough' %}
-                Exit Artist Room
-                {% else %}
-                Artist Rooms
-                {% endif %}
+            <a href="{{ url_for('museum') }}">Artist Room</a>
+            <a href="{{ url_for('login') }}" id="nav-artist-login">
+                Artist Login
             </a>
+
+            <a href="#" id="nav-my-room" hidden>
+                My Room
+            </a>
+
+            <button type="button" id="nav-logout" class="nav-logout" hidden>
+                Logout
+            </button>
+
         </nav>
+
     </header>
     <main>{% block content %}{% endblock %}</main>
     <footer>LIKHA · Celebrating Filipino creativity</footer>
+
+    <script id="supabase-config" type="application/json">
+    {{ {
+        "url": supabase_url,
+        "key": supabase_key
+    } | tojson }}
+    </script>
+
+    <script type="module" src="{{ url_for('static', filename='js/session.js') }}"></script>
+
 </body>
 
 </html>

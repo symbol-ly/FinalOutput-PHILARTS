@@ -412,3 +412,730 @@ button:focus-visible {
 .room_5 {
     background: #d7c6ad
 }
+
+
+/* Conditional Artwork Upload */
+
+#upload-panel {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #f7efdf;
+    border: 2px solid #a77c50;
+    border-radius: 12px;
+    text-align: center;
+    color: #4e301c;
+}
+
+#upload-panel[hidden] {
+    display: none;
+}
+
+#upload-panel h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+#artwork-files {
+    width: 100%;
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px dashed #a77c50;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+
+
+/* ==================================================
+   ARTWORK UPLOAD MODAL
+================================================== */
+
+#upload-panel {
+    position: fixed;
+    inset: 0;
+
+    width: min(650px, 92vw);
+    max-height: 85vh;
+
+    margin: auto;
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    background: #f7efdf;
+    color: #4e301c;
+
+    border: 2px solid #a77c50;
+    border-radius: 14px;
+
+    text-align: center;
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Hide the upload modal when closed */
+
+#upload-panel:not([open]) {
+    display: none;
+}
+
+
+/* Darkened museum background */
+
+#upload-panel::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+
+/* Modal heading */
+
+#upload-panel h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+
+    margin: 15px 0;
+
+    color: #4e301c;
+}
+
+
+#upload-panel p {
+    line-height: 1.6;
+}
+
+
+#upload-panel label {
+    display: block;
+
+    font-weight: bold;
+
+    margin-top: 15px;
+}
+
+
+/* ==================================================
+   CLOSE BUTTON
+================================================== */
+
+#upload-panel .upload-close {
+    position: absolute;
+
+    top: 8px;
+    right: 14px;
+
+    background: transparent;
+
+    border: none;
+
+    font-size: 30px;
+    color: #4e301c;
+
+    cursor: pointer;
+}
+
+
+#upload-panel .upload-close:hover {
+    color: #a77c50;
+}
+
+
+/* ==================================================
+   ARTWORK FILE SELECTION
+================================================== */
+
+#artwork-files {
+    width: 100%;
+
+    padding: 20px;
+    margin: 15px 0;
+
+    box-sizing: border-box;
+
+    background: #fffdf9;
+
+    border: 2px dashed #a77c50;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+
+.supported-formats {
+    font-size: 14px;
+
+    color: #79654e;
+}
+
+
+/* ==================================================
+   ARTWORK PREVIEW CONTAINER
+================================================== */
+
+#upload-panel .upload-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px;
+    margin: 20px 0;
+
+    background: #fffdf9;
+
+    border: 1px solid #d8c5a5;
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+
+/* Artwork number */
+
+#upload-panel .upload-item h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+
+    color: #4e301c;
+
+    margin: 0;
+}
+
+
+/* Selected image preview */
+
+#upload-panel .upload-item img {
+    width: 100%;
+    max-height: 250px;
+
+    object-fit: contain;
+
+    background: #eee7d8;
+
+    border-radius: 6px;
+}
+
+
+/* ==================================================
+   ARTWORK TITLE AND DESCRIPTION LABELS
+================================================== */
+
+#upload-panel .upload-item label {
+    display: grid;
+
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #4e301c;
+
+    margin: 5px 0 0;
+}
+
+
+/* ==================================================
+   ARTWORK INPUT FIELDS
+================================================== */
+
+#upload-panel .upload-item input,
+#upload-panel .upload-item textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+    color: #30382f;
+
+    border: 1px solid #c5b394;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+}
+
+
+/* Input focus effect */
+
+#upload-panel .upload-item input:focus,
+#upload-panel .upload-item textarea:focus {
+
+    outline: none;
+
+    border-color: #304638;
+
+    box-shadow:
+        0 0 0 2px rgba(48, 70, 56, 0.15);
+
+}
+
+
+/* Description input */
+
+#upload-panel .upload-item textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/* ==================================================
+   DISPLAY ARTWORKS BUTTON
+================================================== */
+
+#display-artworks {
+    width: 100%;
+
+    padding: 14px;
+    margin-top: 15px;
+
+    background: #304638;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+
+#display-artworks:hover {
+    background: #45604e;
+}
+
+
+#display-artworks:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+}
+
+
+/* ==================================================
+   CANCEL BUTTON
+================================================== */
+
+#upload-panel .upload-cancel {
+    display: block;
+
+    margin: 12px auto 0;
+    padding: 10px 20px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #79654e;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+
+#upload-panel .upload-cancel:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   PREVENT BACKGROUND SCROLLING
+================================================== */
+
+body:has(#upload-panel[open]) {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ARTIST ROOM HEADING
+========================================= */
+
+.room-heading-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    gap: 20px;
+    width: 100%;
+    padding: 0 40px;
+
+    box-sizing: border-box;
+}
+
+.room-heading-row h1 {
+    grid-column: 2;
+    margin: 0;
+}
+
+
+/* =========================================
+   UPLOAD ARTWORKS BUTTON
+========================================= */
+
+.upload-artworks-btn {
+    grid-column: 3;
+    justify-self: end;
+
+    padding: 12px 22px;
+
+    background: #304638;
+    color: #f7efdf;
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.upload-artworks-btn:hover {
+    background: #45604e;
+}
+
+.upload-artworks-btn:active {
+    transform: scale(0.98);
+}
+
+.upload-artworks-btn[hidden] {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+.artist-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+
+.artist-card {
+    flex: 0 0 calc((100% - 112px) / 5);
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .artist-card {
+        flex-basis: calc((100% - 56px) / 3);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .artist-grid {
+        gap: 16px;
+    }
+
+    .artist-card {
+        flex-basis: calc((100% - 16px) / 2);
+    }
+}
+
+.upload-item select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    border: 1px solid #a77c50;
+    border-radius: 6px;
+    background: #fffdf8;
+    color: #4e301c;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.upload-item select:focus {
+    outline: 2px solid #304638;
+}
+
+
+/* ==================================================
+   ARTIST LOGIN PAGE
+================================================== */
+
+.artist-login-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #f3efe3;
+}
+
+.artist-login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px;
+    box-sizing: border-box;
+    background: #fffdf6;
+    border: 1px solid #c6b99e;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.login-eyebrow {
+    display: block;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #796e58;
+}
+
+.artist-login-card h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #23352b;
+    text-align: center;
+    margin: 20px 0 12px;
+}
+
+.artist-login-card > p {
+    color: #736e61;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.artist-login-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #23352b;
+    font-size: 14px;
+}
+
+.artist-login-card input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    border: 1px solid #c6b99e;
+    background: #ffffff;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.artist-login-card input:focus {
+    outline: 2px solid #52694f;
+    outline-offset: 2px;
+}
+
+.artist-login-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: #23352b;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.artist-login-btn:hover {
+    background: #405744;
+}
+
+.artist-login-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#login-message {
+    font-size: 14px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.return-museum {
+    display: block;
+    text-align: center;
+    color: #736e61;
+    text-decoration: none;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.return-museum:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+    .artist-login-card {
+        padding: 28px;
+    }
+
+    .artist-login-card h1 {
+        font-size: 34px;
+    }
+
+}
+
+/* ==================================================
+   ARTIST SIGN UP
+================================================== */
+
+.approval-notice {
+    background: #eee7d6;
+    border-left: 3px solid #a78b58;
+    padding: 14px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #73644b;
+}
+
+#signup-message {
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.return-museum a {
+    color: #23352b;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* =========================================
+   AUTHENTICATED NAVIGATION
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.nav-logout {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav-logout:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   ARTWORK UPLOAD PREVIEW
+================================================== */
+
+#upload-panel {
+    width: min(760px, 92vw);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#artwork-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.artwork-upload-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: start;
+    gap: 20px;
+    padding: 18px;
+    background: #eee5d2;
+    border: 1px solid #c7b493;
+    border-radius: 8px;
+}
+
+.artwork-upload-image {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background: #e1d5bd;
+    border-radius: 4px;
+}
+
+.artwork-upload-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.artwork-upload-fields label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4e301c;
+}
+
+.artwork-upload-fields input,
+.artwork-upload-fields textarea,
+.artwork-upload-fields select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin-top: 6px;
+    border: 1px solid #bca98a;
+    border-radius: 5px;
+    background: #fffdf7;
+    color: #30382f;
+    font: inherit;
+}
+
+.artwork-upload-fields textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+#upload-message {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+#display-artworks:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .artwork-upload-card {
+        grid-template-columns: 1fr;
+    }
+
+    .artwork-upload-image {
+        height: 200px;
+    }
+
+}
