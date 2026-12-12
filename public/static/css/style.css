@@ -1,0 +1,414 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f5f0e6;
+    color: #292e28;
+    font: 16px Arial, sans-serif
+}
+
+header {
+    background: #25362e;
+    color: #fff8e9;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+nav {
+    display: flex;
+    gap: 24px
+}
+
+.brand {
+    font: 26px Georgia;
+    letter-spacing: 3px
+}
+
+.brand small {
+    font: 10px Arial;
+    letter-spacing: 1px
+}
+
+h1,
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    margin: 12px 0
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 72vh;
+    align-items: center;
+    padding: 6%;
+    gap: 6%
+}
+
+.hero h1 {
+    font-size: clamp(60px, 10vw, 140px);
+    line-height: .9
+}
+
+.hero p {
+    max-width: 420px;
+    line-height: 1.7
+}
+
+.button {
+    display: inline-block;
+    background: #31483b;
+    color: white;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 3px;
+    font: inherit;
+    cursor: pointer
+}
+
+.button:hover {
+    background: #496450
+}
+
+.entrance {
+    background: #d5c6a9;
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+    border-bottom: 22px solid #9b7b54;
+    box-shadow: inset 0 0 35px #0002
+}
+
+.door {
+    width: 65%;
+    height: 300px;
+    border: 16px solid #b6a07c;
+    border-radius: 120px 120px 0 0;
+    background: #eee1c6;
+    text-align: center;
+    padding-top: 40px;
+    font: 24px Georgia;
+    letter-spacing: 5px
+}
+
+.opening {
+    height: 195px;
+    margin: 18px 12%;
+    background: linear-gradient(90deg, #28382f, #64745c, #28382f);
+    border-radius: 80px 80px 0 0
+}
+
+.room-heading {
+    text-align: center;
+    padding: 30px 16px
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.tabs a {
+    padding: 9px 12px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px
+}
+
+.tabs .active {
+    border-color: #31483b;
+    font-weight: bold
+}
+
+.gallery {
+    min-height: 350px;
+    padding: 55px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 40px;
+    align-items: center;
+    background: #dfd4be;
+    border-top: 8px solid #b7a98e;
+    border-bottom: 8px solid #8a7051;
+    box-shadow: inset 0 12px 24px #0001
+}
+
+.cultural_heritage {
+    background: #aab8a5
+}
+
+.digital_arts {
+    background: #bfc8d1
+}
+
+.performing_arts {
+    background: #d6b9a8
+}
+
+.piece {
+    text-align: center
+}
+
+.artwork {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    width: 100%;
+    max-width: 340px;
+    color: #282a24
+}
+
+.frame {
+    display: block;
+    border: 10px ridge #947047;
+    padding: 10px;
+    background: #faf4e5;
+    box-shadow: 5px 9px 15px #0004;
+    transition: transform .2s
+}
+
+.frame:hover {
+    transform: translateY(-5px)
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: contain
+}
+
+.plaque {
+    display: block;
+    background: #f7f0df;
+    padding: 10px;
+    margin: 18px auto 0;
+    max-width: 220px;
+    box-shadow: 1px 2px 3px #0002
+}
+
+.plaque strong,
+.plaque small {
+    display: block;
+    overflow-wrap: anywhere
+}
+
+.plaque strong {
+    font: 18px Georgia
+}
+
+.plaque small {
+    margin-top: 5px
+}
+
+.floor {
+    height: 65px;
+    background: repeating-linear-gradient(95deg, #a68a65 0 55px, #967a58 56px, #b89c77 59px)
+}
+
+.room-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+    gap: 8px
+}
+
+.empty {
+    text-align: center;
+    grid-column: 1/-1
+}
+
+.upload-page {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px
+}
+
+form {
+    display: grid;
+    gap: 18px;
+    background: #fffaf0;
+    padding: 25px;
+    border: 1px solid #d5c8b3
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    font-weight: bold
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bfb5a3;
+    border-radius: 3px;
+    background: white;
+    font: inherit
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 250px;
+    object-fit: contain
+}
+
+.error {
+    color: #a32121
+}
+
+dialog {
+    border: 0;
+    border-radius: 5px;
+    padding: 30px;
+    width: min(90vw, 760px);
+    max-height: 90vh;
+    background: #fffaf0;
+    color: #292e28
+}
+
+dialog::backdrop {
+    background: #000b
+}
+
+#close-dialog {
+    display: block;
+    margin-left: auto;
+    font-size: 28px;
+    background: none;
+    border: 0;
+    cursor: pointer
+}
+
+#detail-image {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh;
+    margin: auto
+}
+
+#detail-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #615b50
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ba7931;
+    outline-offset: 4px
+}
+
+@media(max-width:650px) {
+    .hero {
+        grid-template-columns: 1fr
+    }
+
+    .room-nav .button {
+        padding: 10px;
+        font-size: 12px
+    }
+
+    .frame img {
+        height: 190px
+    }
+}
+
+.lobby {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    padding: 35px 5%;
+    background: #dfd4be;
+    border-bottom: 8px solid #8a7051
+}
+
+.room-door {
+    text-align: center;
+    padding: 16px;
+    background: #eee5d4;
+    border: 1px solid #b7a98e;
+    transition: transform .2s
+}
+
+.room-door:hover {
+    transform: translateY(-5px)
+}
+
+.door-number {
+    font-size: 11px;
+    letter-spacing: 2px
+}
+
+.door-panel {
+    display: block;
+    height: 180px;
+    margin: 15px auto 0;
+    max-width: 120px;
+    border: 9px solid #9b7b54;
+    border-radius: 65px 65px 0 0;
+    background: linear-gradient(90deg, #26382e, #536b50, #26382e);
+    position: relative
+}
+
+.door-panel:after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    top: 55%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d7b574
+}
+
+.room-door h2 {
+    overflow-wrap: anywhere
+}
+
+.room_2 {
+    background: #aab8a5
+}
+
+.room_3 {
+    background: #bfc8d1
+}
+
+.room_4 {
+    background: #d6b9a8
+}
+
+.room_5 {
+    background: #d7c6ad
+}

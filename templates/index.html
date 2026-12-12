@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">THE FILIPINO CREATIVE EXPERIENCE</p>
+        <h1>Art lives<br>here.</h1>
+        <p>Discover creativity, culture, and stories through our virtual exhibition of Filipino arts.</p><a
+            class="button" href="{{ url_for('museum') }}">Enter the museum →</a>
+    </div>
+    <div class="entrance" aria-hidden="true">
+        <div class="door"><span>LIKHA</span>
+            <div class="opening"></div>
+        </div>
+    </div>
+</section>{% endblock %}

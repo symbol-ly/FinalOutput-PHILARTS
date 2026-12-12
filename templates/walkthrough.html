@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block content %}
+<section class="room-heading">
+    <h1 id="artist-heading">{{ rooms[initial].name }}</h1>
+    <p>WASD / arrows to walk · drag to look · click a painting to view its story</p>
+</section>
+<div id="world"
+    style="position:relative;height:75vh;min-height:340px;background:#30382f;overflow:hidden;touch-action:none">
+    <div id="loading" style="padding:20px;color:white">Loading 3D museum… Internet and WebGL are required.</div>
+</div>
+<dialog id="artdetail" style="max-width:90vw;max-height:90vh;padding:20px;border:0;border-radius:8px"><button
+        id="closeart" class="button">Close</button>
+    <h2 id="arttitle"></h2><img id="artimage" alt="" style="max-width:75vw;max-height:55vh;object-fit:contain">
+    <p id="artartist"></p>
+    <p id="artdesc" style="white-space:pre-wrap"></p>
+</dialog>
+<script id="roomdata" data-initial="{{ initial }}" type="application/json">{{ rooms|tojson }}</script>
+<script type="module" src="{{ url_for('static',filename='js/walkthrough.js') }}"></script>
+{% endblock %}
